@@ -40,7 +40,6 @@
       color: #3f2836;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar for clean aesthetic feel */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -62,23 +61,18 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .brand-gradient {
-      background: linear-gradient(135deg, #ec4899, #facc15);
-    }
-    /* Mobile overflow & touch safety */
     html, body {
       max-width: 100%;
       overflow-x: hidden;
     }
     input, select, textarea {
-      font-size: 16px !important; /* Prevents iOS auto-zoom on focus */
+      font-size: 16px !important;
     }
     @media (min-width: 640px) {
       input, select, textarea {
         font-size: 0.875rem !important;
       }
     }
-    /* Nailong 3D-style Character Animations */
     @keyframes nailongBounce {
       0%, 100% { transform: translateY(0) scale(1, 1); }
       45% { transform: translateY(-6px) scale(0.98, 1.03); }
@@ -91,11 +85,7 @@
       50% { transform: rotate(10deg); }
       75% { transform: rotate(-14deg); }
     }
-    @keyframes nailongTail {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(12deg); }
-    }
-    @keyframes nailongBlink {
+    @keyframes nailongEye {
       0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
       48%, 98% { transform: scaleY(0.1); }
     }
@@ -107,26 +97,21 @@
       animation: nailongWave 2.2s ease-in-out infinite;
       transform-origin: 125px 115px;
     }
-    .nailong-tail-anim {
-      animation: nailongTail 1.8s ease-in-out infinite;
-      transform-origin: 55px 135px;
-    }
     .nailong-eye-anim {
-      animation: nailongBlink 4.5s infinite;
+      animation: nailongEye 4.5s infinite;
       transform-origin: center 76px;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-pink-500 selection:text-white overflow-x-hidden">
 
-  <!-- Toast / Message Box (Replaces alert) -->
+  <!-- Toast / Message Box -->
   <div id="toast-container" class="fixed bottom-24 md:bottom-6 right-3 left-3 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Desktop Sidebar Navigation -->
   <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-[#fffdf7] border-r border-pink-200/80 px-4 py-6 z-30">
     <div class="flex items-center gap-3 px-2 mb-8">
       <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-100 via-yellow-200 to-pink-100 border border-yellow-300 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
-        <!-- Mini Accurate Nailong 3D Badge -->
         <svg viewBox="0 0 120 120" class="w-10 h-10">
           <defs>
             <radialGradient id="miniNailongGrad" cx="42%" cy="30%" r="68%">
@@ -135,33 +120,23 @@
               <stop offset="100%" stop-color="#f59e0b"/>
             </radialGradient>
           </defs>
-          <!-- Raised Hands with Pink Pads & 3 Brown Claws -->
           <path d="M26 62 Q16 44 26 38 Q36 34 40 54 Z" fill="url(#miniNailongGrad)"/>
           <ellipse cx="26" cy="46" rx="4.5" ry="3.5" fill="#fbcfe8"/>
           <path d="M21 39 L22 34 L25 38 Z M26 37 L28 32 L30 37 Z M31 39 L34 35 L34 40 Z" fill="#78350f"/>
-
           <path d="M94 62 Q104 44 94 38 Q84 34 80 54 Z" fill="url(#miniNailongGrad)"/>
           <ellipse cx="94" cy="46" rx="4.5" ry="3.5" fill="#fbcfe8"/>
           <path d="M89 39 L86 35 L86 40 Z M94 37 L92 32 L90 37 Z M99 39 L98 34 L95 38 Z" fill="#78350f"/>
-
-          <!-- Smooth Round Bald Head & Chubby Cheeks -->
           <path d="M36 42 C36 18 84 18 84 42 C92 50 92 72 78 80 C68 86 52 86 42 80 C28 72 28 50 36 42 Z" fill="url(#miniNailongGrad)"/>
-          <!-- Chubby Cheek Shading -->
           <circle cx="43" cy="64" r="11" fill="#fb923c" opacity="0.28"/>
           <circle cx="77" cy="64" r="11" fill="#fb923c" opacity="0.28"/>
-
-          <!-- Big Green Eyes -->
           <circle cx="51" cy="48" r="7.5" fill="#ffffff"/>
           <circle cx="52" cy="48" r="5.5" fill="#15803d"/>
           <circle cx="52.5" cy="48" r="3.2" fill="#090d16"/>
           <circle cx="50.5" cy="46" r="1.7" fill="#ffffff"/>
-
           <circle cx="71" cy="48" r="7.5" fill="#ffffff"/>
           <circle cx="70" cy="48" r="5.5" fill="#15803d"/>
           <circle cx="69.5" cy="48" r="3.2" fill="#090d16"/>
           <circle cx="68" cy="46" r="1.7" fill="#ffffff"/>
-
-          <!-- Cute Open Mouth -->
           <path d="M55 62 Q61 59 67 62 Q68 70 61 71 Q54 70 55 62 Z" fill="#7f1d1d"/>
           <path d="M56 68 Q61 65 66 68 Q64 71 61 71 Q58 71 56 68 Z" fill="#f43f5e"/>
         </svg>
@@ -263,11 +238,8 @@
   <main class="flex-1 w-full min-w-0 md:pl-64 pb-28 md:pb-12">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
 
-      <!-- =====================================================================
-           SECTION 1: DASHBOARD UTAMA
-           ===================================================================== -->
+      <!-- SECTION 1: DASHBOARD UTAMA -->
       <section id="tab-dashboard" class="tab-section space-y-4 sm:space-y-6">
-        <!-- Greeting, Date & Interactive 3D-Style Nailong Mascot Banner -->
         <div class="bg-gradient-to-r from-pink-100/80 via-[#fffdf5] to-yellow-100/80 rounded-2xl border border-pink-200/90 p-4 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5">
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 text-xs font-medium text-pink-700 mb-1">
@@ -279,7 +251,7 @@
             <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 mt-3.5 sm:mt-4">
               <button onclick="enableBrowserNotifications()" id="btn-enable-notif-hero" class="w-full sm:w-auto justify-center px-3.5 py-2.5 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-yellow-950 border border-yellow-400/70 text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-2xs">
                 <span>🔔</span>
-                <span id="notif-status-label">Aktifkan Notifikasi HP/Browser</span>
+                <span id="notif-status-label">Aktifkan Pengingat</span>
               </button>
               <button onclick="switchTab('guide')" class="w-full sm:w-auto justify-center px-3.5 py-2.5 rounded-xl bg-white border border-pink-200 hover:bg-pink-50 text-pink-800 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
                 <span>📖</span>
@@ -288,31 +260,25 @@
             </div>
           </div>
 
-          <!-- Interactive 3D-Style Nailong Mascot Card -->
           <div onclick="triggerNailongCheer()" class="cursor-pointer group bg-white/90 hover:bg-white rounded-2xl border border-yellow-300/90 p-3 sm:px-4 flex items-center gap-3 shadow-2xs transition active:scale-[0.99] w-full lg:max-w-sm">
-            <!-- Accurate 3D-Shaded Animated Nailong SVG -->
             <div class="w-20 h-20 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center relative">
               <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible">
                 <defs>
-                  <!-- Soft 3D Yellow-Orange Skin Shading -->
                   <radialGradient id="nailong3dBody" cx="42%" cy="28%" r="70%">
                     <stop offset="0%" stop-color="#fef08a"/>
                     <stop offset="48%" stop-color="#fde047"/>
                     <stop offset="82%" stop-color="#facc15"/>
                     <stop offset="100%" stop-color="#f59e0b"/>
                   </radialGradient>
-                  <!-- Warm Orange Cheek Glow -->
                   <radialGradient id="nailongCheekGlow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#fb923c" stop-opacity="0.45"/>
                     <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
                   </radialGradient>
-                  <!-- Cream Round Belly Patch -->
                   <radialGradient id="nailong3dBelly" cx="45%" cy="40%" r="60%">
                     <stop offset="0%" stop-color="#fffbeb"/>
                     <stop offset="75%" stop-color="#fef9c3"/>
                     <stop offset="100%" stop-color="#fde68a"/>
                   </radialGradient>
-                  <!-- Pink Paw Pad -->
                   <radialGradient id="nailongPinkPad" cx="45%" cy="40%" r="60%">
                     <stop offset="0%" stop-color="#fce7f3"/>
                     <stop offset="100%" stop-color="#f9a8d4"/>
@@ -321,100 +287,51 @@
                     <feDropShadow dx="-4" dy="5" stdDeviation="3.5" flood-color="#9ca3af" flood-opacity="0.28"/>
                   </filter>
                 </defs>
-
-                <!-- Soft Floor Shadow -->
                 <ellipse cx="92" cy="182" rx="48" ry="8" fill="#cbd5e1" opacity="0.45"/>
-
                 <g class="nailong-body-anim" filter="url(#nailongDropShadow)">
-                  <!-- Left Raised Arm (Cheering Up!) -->
                   <g style="transform-origin: 58px 104px; animation: nailongWave 2.4s ease-in-out infinite;">
                     <path d="M58 106 C36 98 30 74 38 62 C44 54 56 58 58 72 C60 82 62 92 64 98 Z" fill="url(#nailong3dBody)"/>
-                    <!-- Pink Oval Paw Pad -->
                     <ellipse cx="45" cy="72" rx="7.5" ry="5.5" transform="rotate(-15 45 72)" fill="url(#nailongPinkPad)"/>
-                    <!-- 3 Small Brown Claws -->
                     <path d="M36 62 Q35 55 39 58 Q40 60 39 62 Z" fill="#78350f"/>
                     <path d="M43 59 Q44 52 47 56 Q48 58 46 60 Z" fill="#78350f"/>
                     <path d="M50 60 Q53 54 55 58 Q55 61 52 62 Z" fill="#78350f"/>
                   </g>
-
-                  <!-- Right Raised Arm (Cheering Up!) -->
                   <g class="nailong-arm-anim" style="transform-origin: 136px 96px;">
                     <path d="M134 100 C154 90 162 66 154 54 C148 46 136 50 134 64 C132 74 130 84 128 92 Z" fill="url(#nailong3dBody)"/>
-                    <!-- Pink Oval Paw Pad -->
                     <ellipse cx="147" cy="64" rx="7.5" ry="5.5" transform="rotate(15 147 64)" fill="url(#nailongPinkPad)"/>
-                    <!-- 3 Small Brown Claws -->
                     <path d="M142 52 Q139 46 137 50 Q137 53 140 54 Z" fill="#78350f"/>
                     <path d="M149 51 Q148 44 145 48 Q144 50 146 52 Z" fill="#78350f"/>
                     <path d="M156 54 Q157 47 153 50 Q152 52 153 54 Z" fill="#78350f"/>
                   </g>
-
-                  <!-- Chubby Torso & Two Chunky Legs -->
-                  <path d="M62 88
-                           C56 112 56 148 58 176
-                           C58 180 84 180 86 175
-                           C88 164 90 158 98 158
-                           C106 158 108 164 110 174
-                           C112 178 136 178 136 173
-                           C138 145 138 110 132 88 Z"
-                        fill="url(#nailong3dBody)"/>
-
-                  <!-- Round Cream Belly Patch -->
+                  <path d="M62 88 C56 112 56 148 58 176 C58 180 84 180 86 175 C88 164 90 158 98 158 C106 158 108 164 110 174 C112 178 136 178 136 173 C138 145 138 110 132 88 Z" fill="url(#nailong3dBody)"/>
                   <ellipse cx="101" cy="126" rx="27" ry="25" fill="url(#nailong3dBelly)"/>
-
-                  <!-- 3 Brown Toe Claws on Left Foot -->
                   <ellipse cx="64" cy="177" rx="3.2" ry="2.2" fill="#78350f"/>
                   <ellipse cx="72" cy="178" rx="3.5" ry="2.3" fill="#78350f"/>
                   <ellipse cx="80" cy="177" rx="3.2" ry="2.2" fill="#78350f"/>
-
-                  <!-- 3 Brown Toe Claws on Right Foot -->
                   <ellipse cx="116" cy="175" rx="3.2" ry="2.2" fill="#78350f"/>
                   <ellipse cx="124" cy="176" rx="3.5" ry="2.3" fill="#78350f"/>
                   <ellipse cx="132" cy="174" rx="3.2" ry="2.2" fill="#78350f"/>
-
-                  <!-- Smooth Bald Round Head with Puffy Cheeks (No Horns!) -->
-                  <path d="M62 56
-                           C60 26 126 22 132 54
-                           C140 66 138 88 118 96
-                           C102 102 82 102 68 95
-                           C52 87 54 68 62 56 Z"
-                        fill="url(#nailong3dBody)"/>
-
-                  <!-- Soft 3D Forehead Light -->
+                  <path d="M62 56 C60 26 126 22 132 54 C140 66 138 88 118 96 C102 102 82 102 68 95 C52 87 54 68 62 56 Z" fill="url(#nailong3dBody)"/>
                   <ellipse cx="90" cy="36" rx="18" ry="7" transform="rotate(-8 90 36)" fill="#ffffff" opacity="0.45"/>
-
-                  <!-- Chubby Cheek Volume Glow -->
                   <circle cx="76" cy="76" r="18" fill="url(#nailongCheekGlow)"/>
                   <circle cx="124" cy="72" r="14" fill="url(#nailongCheekGlow)"/>
-
-                  <!-- Blinking Big Green Eyes -->
                   <g class="nailong-eye-anim" style="transform-origin: 100px 56px;">
-                    <!-- Left Eye -->
                     <ellipse cx="88" cy="57" rx="8.5" ry="9" fill="#ffffff"/>
                     <circle cx="90" cy="57" r="6.8" fill="#15803d"/>
                     <circle cx="90.5" cy="57" r="4" fill="#090d16"/>
                     <circle cx="88" cy="54.5" r="2.2" fill="#ffffff"/>
-
-                    <!-- Right Eye -->
                     <ellipse cx="117" cy="54" rx="8" ry="8.5" fill="#ffffff"/>
                     <circle cx="116" cy="54" r="6.4" fill="#15803d"/>
                     <circle cx="115.5" cy="54" r="3.8" fill="#090d16"/>
                     <circle cx="113.5" cy="51.5" r="2" fill="#ffffff"/>
                   </g>
-
-                  <!-- Cute Happy Open Mouth -->
                   <path d="M101 71 Q109 67 116 70 Q118 79 109 81 Q100 81 101 71 Z" fill="#6b141a"/>
-                  <!-- Little White Upper Tooth Edge -->
                   <path d="M102 71.5 Q109 68.5 115 71.2 Q109 72.5 102 71.5 Z" fill="#ffffff"/>
-                  <!-- Pink Tongue -->
                   <path d="M102 78 Q109 74 115 78 Q112 81 108 81 Q104 81 102 78 Z" fill="#f43f5e"/>
-
-                  <!-- Floating Pink Heart -->
                   <path d="M164 38 C164 34 158 34 158 38 C158 42 164 46 164 46 C164 46 170 42 170 38 C170 34 164 34 164 38 Z" fill="#ec4899" opacity="0.85"/>
                 </g>
               </svg>
             </div>
-
-            <!-- Speech Bubble -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-yellow-200 text-yellow-950">Nailong Dino 💛</span>
@@ -427,12 +344,9 @@
           </div>
         </div>
 
-        <!-- Smart Reminder Banner (H-3, H-1, Today, Attendance) -->
         <div id="dashboard-smart-alerts" class="space-y-2"></div>
 
-        <!-- Quick Summary Metrics -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <!-- Metric 1: Unfinished Tasks -->
           <div onclick="switchTab('tasks')" class="cursor-pointer bg-white rounded-2xl border border-pink-100 p-3.5 sm:p-5 hover:border-pink-300 transition shadow-xs">
             <div class="flex items-center justify-between gap-1 mb-2">
               <span class="text-[11px] sm:text-xs font-medium text-pink-700/80 uppercase tracking-wider leading-tight">Tugas Aktif</span>
@@ -445,7 +359,6 @@
             <p id="metric-overdue-sub" class="text-[11px] sm:text-xs text-rose-600 mt-1 font-medium truncate">0 terlambat</p>
           </div>
 
-          <!-- Metric 3: Today's Attendance Status (Placed next to Metric 1 on 2-col mobile) -->
           <div onclick="switchTab('attendance')" class="cursor-pointer bg-white rounded-2xl border border-pink-100 p-3.5 sm:p-5 hover:border-pink-300 transition shadow-xs lg:order-4">
             <div class="flex items-center justify-between gap-1 mb-2">
               <span class="text-[11px] sm:text-xs font-medium text-pink-700/80 uppercase tracking-wider leading-tight">Absensi</span>
@@ -458,7 +371,6 @@
             <p class="text-[11px] sm:text-xs text-stone-500 mt-1 truncate">Cek daftar absen</p>
           </div>
 
-          <!-- Metric 2: Nearest Deadline (Full width on mobile, 2 cols on desktop) -->
           <div id="metric-nearest-card" onclick="switchTab('tasks')" class="cursor-pointer bg-white rounded-2xl border border-pink-100 p-4 sm:p-5 hover:border-pink-300 transition shadow-xs col-span-2 lg:order-2">
             <div class="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
               <span class="text-[11px] sm:text-xs font-medium text-pink-700/80 uppercase tracking-wider">Deadline Terdekat</span>
@@ -469,13 +381,8 @@
           </div>
         </div>
 
-        <!-- Two-Column Workspace Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          <!-- Left Column (7 cols): Schedule & Attendance Today + Priority Activities -->
           <div class="lg:col-span-7 space-y-6">
-            
-            <!-- Jadwal Kuliah Hari Ini -->
             <div class="bg-white rounded-2xl border border-pink-100 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -491,7 +398,6 @@
               <div id="dashboard-today-schedule" class="space-y-3"></div>
             </div>
 
-            <!-- Jadwal Absen Hari Ini -->
             <div class="bg-white rounded-2xl border border-pink-100 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -507,7 +413,6 @@
               <div id="dashboard-today-attendance" class="space-y-3"></div>
             </div>
 
-            <!-- Daftar Aktivitas yang Harus Dikerjakan -->
             <div class="bg-white rounded-2xl border border-pink-100 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -522,10 +427,8 @@
               </div>
               <div id="dashboard-priority-tasks" class="space-y-2.5"></div>
             </div>
-
           </div>
 
-          <!-- Right Column (5 cols): Interactive Academic Calendar -->
           <div class="lg:col-span-5 space-y-6">
             <div class="bg-white rounded-2xl border border-pink-100 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-4">
@@ -536,56 +439,30 @@
                   <p id="calendar-month-label" class="text-xs text-pink-600/80 mt-0.5">Desember 2026</p>
                 </div>
                 <div class="flex items-center gap-1">
-                  <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl hover:bg-pink-50 text-pink-700 text-xs font-semibold" title="Bulan Sebelumnya">◀</button>
+                  <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl hover:bg-pink-50 text-pink-700 text-xs font-semibold">◀</button>
                   <button onclick="resetCalendarToToday()" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium">Hari Ini</button>
-                  <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl hover:bg-pink-50 text-pink-700 text-xs font-semibold" title="Bulan Berikutnya">▶</button>
+                  <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl hover:bg-pink-50 text-pink-700 text-xs font-semibold">▶</button>
                 </div>
               </div>
-
-              <!-- Day Headers -->
               <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-pink-400 mb-2">
-                <div>Min</div>
-                <div>Sen</div>
-                <div>Sel</div>
-                <div>Rab</div>
-                <div>Kam</div>
-                <div>Jum</div>
-                <div>Sab</div>
+                <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
               </div>
-
-              <!-- Calendar Grid -->
               <div id="academic-calendar-grid" class="grid grid-cols-7 gap-1 text-center"></div>
-
-              <!-- Legend -->
               <div class="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-pink-100 text-[11px] text-stone-500">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-pink-500"></span>
-                  <span>Deadline Tugas</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
-                  <span>Batas Absen</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-pink-900"></span>
-                  <span>Hari Ini</span>
-                </div>
+                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pink-500"></span><span>Deadline Tugas</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-400"></span><span>Batas Absen</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pink-900"></span><span>Hari Ini</span></div>
               </div>
-
-              <!-- Selected Date Details -->
               <div id="calendar-selected-details" class="mt-4 pt-3 border-t border-pink-100">
                 <p class="text-xs font-semibold text-pink-900 mb-2" id="calendar-selected-title">Agenda Tanggal Terpilih</p>
                 <div id="calendar-selected-list" class="space-y-2 text-xs text-stone-600"></div>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 2: DATABASE TUGAS (TASKS)
-           ===================================================================== -->
+      <!-- SECTION 2: DATABASE TUGAS -->
       <section id="tab-tasks" class="tab-section hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
@@ -597,29 +474,15 @@
           </button>
         </div>
 
-        <!-- View Tabs -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-pink-200">
-          <button onclick="setTaskView('all')" data-task-view="all" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-pink-600 text-pink-900 bg-white">
-            Semua Tugas
-          </button>
-          <button onclick="setTaskView('today')" data-task-view="today" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">
-            Tugas Hari Ini
-          </button>
-          <button onclick="setTaskView('nearest')" data-task-view="nearest" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">
-            Deadline Terdekat
-          </button>
-          <button onclick="setTaskView('week')" data-task-view="week" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">
-            Tugas Minggu Ini
-          </button>
-          <button onclick="setTaskView('overdue')" data-task-view="overdue" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-rose-600 hover:text-rose-700">
-            Tugas Terlambat
-          </button>
-          <button onclick="setTaskView('completed')" data-task-view="completed" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">
-            Tugas Selesai
-          </button>
+          <button onclick="setTaskView('all')" data-task-view="all" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-pink-600 text-pink-900 bg-white">Semua Tugas</button>
+          <button onclick="setTaskView('today')" data-task-view="today" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">Tugas Hari Ini</button>
+          <button onclick="setTaskView('nearest')" data-task-view="nearest" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">Deadline Terdekat</button>
+          <button onclick="setTaskView('week')" data-task-view="week" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">Tugas Minggu Ini</button>
+          <button onclick="setTaskView('overdue')" data-task-view="overdue" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-rose-600 hover:text-rose-700">Tugas Terlambat</button>
+          <button onclick="setTaskView('completed')" data-task-view="completed" class="task-view-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-stone-500 hover:text-pink-800">Tugas Selesai</button>
         </div>
 
-        <!-- Search & Group Controls -->
         <div class="bg-white rounded-2xl border border-pink-100 p-3.5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
           <div class="relative flex-1">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400 text-sm">🔍</span>
@@ -635,13 +498,10 @@
           </div>
         </div>
 
-        <!-- Tasks Container -->
         <div id="tasks-list-container" class="space-y-4"></div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 3: DATABASE JADWAL KULIAH (SCHEDULE)
-           ===================================================================== -->
+      <!-- SECTION 3: DATABASE JADWAL KULIAH -->
       <section id="tab-schedule" class="tab-section hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
@@ -658,17 +518,11 @@
             </button>
           </div>
         </div>
-
-        <!-- Day Selector (for Daily View) -->
         <div id="schedule-day-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
-        <!-- Schedule Content -->
         <div id="schedule-list-container" class="space-y-4"></div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 4: DATABASE PENGINGAT ABSEN (ATTENDANCE)
-           ===================================================================== -->
+      <!-- SECTION 4: DATABASE PENGINGAT ABSEN -->
       <section id="tab-attendance" class="tab-section hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
@@ -679,57 +533,55 @@
             + Tambah Jadwal Absen
           </button>
         </div>
-
         <div id="attendance-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 5: SISTEM NOTIFIKASI & GOOGLE CALENDAR SYNC
-           ===================================================================== -->
+      <!-- SECTION 5: SISTEM NOTIFIKASI & GOOGLE CALENDAR SYNC -->
       <section id="tab-notifications" class="tab-section hidden space-y-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-pink-950">🔔 Sistem Notifikasi & Pengingat HP</h2>
-          <p class="text-xs sm:text-sm text-stone-500">100% gratis menggunakan Notifikasi Browser/HP dan integrasi Google Calendar.</p>
+          <p class="text-xs sm:text-sm text-stone-500">100% gratis dengan dukungan Notifikasi Web + Pengingat In-App & Suara + Google Calendar.</p>
         </div>
 
-        <!-- Browser Notification Setup Card -->
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 class="font-semibold text-pink-950 text-base">1. Notifikasi Langsung di HP & Browser</h3>
-              <p class="text-xs sm:text-sm text-stone-500 mt-1">Izinkan notifikasi browser agar aplikasi dapat memunculkan pengingat saat dibuka atau berjalan di latar belakang.</p>
+              <h3 class="font-semibold text-pink-950 text-base">1. Notifikasi Web & Pengingat In-App</h3>
+              <p class="text-xs sm:text-sm text-stone-500 mt-1">Jika browser mendukung Web Notification, sistem akan meminta izin sistem. Jika tidak tersedia di browser/HP ini, mode pengingat layar & bunyi ringan tetap aktif otomatis.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="enableBrowserNotifications()" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-medium transition">
-                Aktifkan Izin Notifikasi
+                Aktifkan Pengingat
               </button>
               <button onclick="sendTestNotification()" class="px-4 py-2.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs sm:text-sm font-medium transition">
-                Tes Notifikasi Sekarang
+                Tes Pengingat Sekarang
               </button>
             </div>
           </div>
-          <div class="p-3.5 rounded-xl bg-pink-50/60 border border-pink-100 text-xs text-stone-600 flex items-center justify-between">
-            <span>Status Izin Browser saat ini:</span>
-            <span id="notif-permission-badge" class="font-semibold px-2.5 py-0.5 rounded-full bg-yellow-100 text-yellow-800">Memeriksa...</span>
+          <div class="p-3.5 rounded-xl bg-pink-50/60 border border-pink-100 text-xs text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>Mode & Status Pengingat saat ini:</span>
+            <span id="notif-permission-badge" class="font-semibold px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-800 self-start sm:self-auto">Memeriksa...</span>
+          </div>
+          <div class="flex items-center justify-between pt-1 text-xs text-stone-600">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="toggle-sound-chime" onchange="toggleSoundSetting(this.checked)" class="rounded border-pink-300 text-pink-600 focus:ring-pink-500" />
+              <span>Bunyikan nada pengingat lembut saat ada alert in-app</span>
+            </label>
           </div>
         </div>
 
-        <!-- Active Reminders Feed (H-3, H-1, Today, Attendance) -->
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-semibold text-pink-950 text-base">2. Radar Pengingat Otomatis (H-3, H-1, Hari H & Absen)</h3>
-              <p class="text-xs text-stone-500 mt-0.5">Daftar pengingat aktif berdasarkan jadwal dan deadline yang tersimpan.</p>
-            </div>
+          <div>
+            <h3 class="font-semibold text-pink-950 text-base">2. Radar Pengingat Otomatis (H-3, H-1, Hari H & Absen)</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Daftar pengingat aktif berdasarkan jadwal dan deadline yang tersimpan.</p>
           </div>
           <div id="notification-center-list" class="space-y-3"></div>
         </div>
 
-        <!-- Google Calendar Free Integration Card -->
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h3 class="font-semibold text-pink-950 text-base">3. Sinkronisasi Gratis ke Google Calendar HP</h3>
-            <p class="text-xs sm:text-sm text-stone-500 mt-1">Agar notifikasi berbunyi keras di HP meski browser ditutup, kirimkan jadwal/deadline ke Google Calendar (otomatis terpasang alarm pengingat) atau unduh file kalender (.ics).</p>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Untuk alarm bawaan HP saat aplikasi tidak terbuka, kirim jadwal/deadline ke Google Calendar atau unduh file kalender (.ics).</p>
           </div>
           <div class="flex flex-wrap gap-3">
             <button onclick="exportAllToICS()" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-yellow-950 text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-2xs">
@@ -737,13 +589,10 @@
               <span>Unduh Semua Jadwal & Deadline (.ics)</span>
             </button>
           </div>
-          <p class="text-xs text-stone-500">Tip: Kamu juga bisa menekan tombol <strong>"📅 Google Cal"</strong> pada masing-masing kartu Tugas, Jadwal Kuliah, atau Absensi untuk menyimpannya dalam satu klik.</p>
         </div>
       </section>
 
-      <!-- =====================================================================
-           SECTION 6: PANDUAN PENGGUNAAN (BEGINNER GUIDE)
-           ===================================================================== -->
+      <!-- SECTION 6: PANDUAN PENGGUNAAN -->
       <section id="tab-guide" class="tab-section hidden space-y-6">
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs">
           <h2 class="text-xl sm:text-2xl font-bold text-pink-950">📖 Panduan Penggunaan untuk Pemula</h2>
@@ -755,7 +604,7 @@
             <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center text-lg">1️⃣</div>
             <h3 class="font-semibold text-pink-950 text-base">Input Mata Kuliah Manual & Fleksibel</h3>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Saat menambah <strong>Tugas</strong> atau <strong>Pengingat Absen</strong>, kamu bisa langsung mengetik nama mata kuliah secara manual (wajib diisi). Sistem tetap otomatis mengelompokkan tugas berdasarkan nama mata kuliah yang kamu tulis.
+              Saat menambah <strong>Tugas</strong> atau <strong>Pengingat Absen</strong>, kamu bisa langsung mengetik nama mata kuliah secara manual. Sistem tetap otomatis mengelompokkan tugas berdasarkan nama mata kuliah tersebut.
             </p>
           </div>
 
@@ -763,16 +612,15 @@
             <div class="w-9 h-9 rounded-xl bg-yellow-100 text-yellow-800 flex items-center justify-center text-lg">2️⃣</div>
             <h3 class="font-semibold text-pink-950 text-base">Rutinitas Harian Anti Lupa</h3>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Buka halaman <strong>Dashboard Utama</strong> setiap pagi dari HP. Cek bagian <em>Jadwal Kuliah Hari Ini</em> dan <em>Pengingat Absen Hari Ini</em>. Saat kelas dimulai, klik link absen lalu tekan tombol status agar berubah menjadi <strong>Sudah Absen</strong>.
+              Buka halaman <strong>Dashboard Utama</strong> setiap pagi dari HP. Cek <em>Jadwal Kuliah Hari Ini</em> dan <em>Pengingat Absen Hari Ini</em>, lalu tandai <strong>Sudah Absen</strong> setelah presensi.
             </p>
           </div>
 
           <div class="bg-white rounded-2xl border border-pink-100 p-5 space-y-2.5">
             <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center text-lg">3️⃣</div>
-            <h3 class="font-semibold text-pink-950 text-base">Cara Mengaktifkan Notifikasi di HP</h3>
+            <h3 class="font-semibold text-pink-950 text-base">Pengingat Layar & Google Calendar</h3>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              1. Buka tab <strong>Notifikasi & Kalender</strong> lalu tekan <em>Aktifkan Izin Notifikasi</em>.<br/>
-              2. Untuk pengingat H-3 dan H-1 yang berbunyi meski HP terkunci, klik tombol <strong>📅 Google Cal</strong> pada tugas pentingmu untuk menyimpannya langsung ke Google Calendar HP secara gratis.
+              Jika browser HP tidak mendukung pop-up notifikasi sistem, pengingat in-app (banner & toast) tetap berjalan saat aplikasi dibuka. Untuk alarm saat HP terkunci, gunakan tombol <strong>📅 Google Cal</strong>.
             </p>
           </div>
 
@@ -780,7 +628,7 @@
             <div class="w-9 h-9 rounded-xl bg-yellow-100 text-yellow-800 flex items-center justify-center text-lg">4️⃣</div>
             <h3 class="font-semibold text-pink-950 text-base">Penyimpanan Otomatis & Aman</h3>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Semua perubahan yang kamu buat langsung tersimpan otomatis di penyimpanan browser perangkatmu (<em>Local Storage</em>). Tambahkan ke layar utama HP (<em>Add to Home Screen</em>) agar tampil seperti aplikasi pribadi.
+              Semua perubahan tersimpan otomatis di browser perangkatmu (<em>Local Storage</em>). Kamu juga bisa menambahkannya ke Layar Utama HP (<em>Add to Home Screen</em>).
             </p>
           </div>
         </div>
@@ -813,9 +661,7 @@
     </button>
   </nav>
 
-  <!-- =====================================================================
-       MODAL 1: ADD / EDIT TASK (MANUAL COURSE INPUT)
-       ===================================================================== -->
+  <!-- MODAL 1: ADD / EDIT TASK -->
   <div id="modal-task" class="fixed inset-0 bg-pink-950/35 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-pink-200 w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-pink-100 mb-4">
@@ -889,9 +735,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: ADD / EDIT SCHEDULE
-       ===================================================================== -->
+  <!-- MODAL 2: ADD / EDIT SCHEDULE -->
   <div id="modal-schedule" class="fixed inset-0 bg-pink-950/35 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-pink-200 w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-pink-100 mb-4">
@@ -961,9 +805,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 3: ADD / EDIT ATTENDANCE (MANUAL COURSE INPUT)
-       ===================================================================== -->
+  <!-- MODAL 3: ADD / EDIT ATTENDANCE -->
   <div id="modal-attendance" class="fixed inset-0 bg-pink-950/35 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-pink-200 w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-pink-100 mb-4">
@@ -1023,9 +865,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       CONFIRMATION MODAL (Replaces confirm())
-       ===================================================================== -->
+  <!-- CONFIRMATION MODAL -->
   <div id="modal-confirm" class="fixed inset-0 bg-pink-950/30 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-pink-200 w-full max-w-sm p-5 shadow-xl space-y-4">
       <h3 id="confirm-title" class="font-bold text-pink-950 text-base">Konfirmasi</h3>
@@ -1038,9 +878,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // CONSTANTS & APPLICATION STATE
-    // =========================================================================
     const STORAGE_KEY = 'alviana_college_planner_v2';
     const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const ORDERED_WEEK_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -1061,12 +898,11 @@
       calendarMonth: new Date().getMonth(),
       calendarYear: new Date().getFullYear(),
       selectedCalendarDate: toLocalDateString(new Date()),
-      notifiedKeys: {}
+      notifiedKeys: {},
+      inAppReminderEnabled: true,
+      soundChimeEnabled: true
     };
 
-    // =========================================================================
-    // DATE & STRING HELPERS
-    // =========================================================================
     function toLocalDateString(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1082,11 +918,7 @@
     }
 
     function formatIndonesianDate(dateObj) {
-      const dayName = DAYS_ID[dateObj.getDay()];
-      const dayNum = dateObj.getDate();
-      const monthName = MONTHS_ID[dateObj.getMonth()];
-      const year = dateObj.getFullYear();
-      return `${dayName}, ${dayNum} ${monthName} ${year}`;
+      return `${DAYS_ID[dateObj.getDay()]}, ${dateObj.getDate()} ${MONTHS_ID[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
     }
 
     function formatShortDateTime(isoStr) {
@@ -1104,9 +936,26 @@
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
-    // =========================================================================
-    // TOAST & CONFIRMATION HELPERS (NO alert() / confirm())
-    // =========================================================================
+    function playSoftChime() {
+      if (!state.soundChimeEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+      } catch (_) {}
+    }
+
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
@@ -1122,7 +971,7 @@
       container.appendChild(toast);
       setTimeout(() => {
         if (toast.parentElement) toast.remove();
-      }, 4000);
+      }, 4200);
     }
 
     function openConfirmModal(title, message, onConfirm) {
@@ -1152,17 +1001,10 @@
       }
     }
 
-    // =========================================================================
-    // STORAGE & SAMPLE DATA
-    // =========================================================================
     function getSeedData() {
       const now = new Date();
       const todayName = DAYS_ID[now.getDay()];
-
-      const inHours = (h) => {
-        const d = new Date(now.getTime() + h * 3600000);
-        return toLocalDateTimeInput(d);
-      };
+      const inHours = (h) => toLocalDateTimeInput(new Date(now.getTime() + h * 3600000));
       const inDays = (days, hour = 23, min = 59) => {
         const d = new Date(now);
         d.setDate(d.getDate() + days);
@@ -1195,18 +1037,6 @@
             method: 'Online',
             meetLink: 'https://meet.google.com',
             notes: 'Presentasi prototype UI/UX kelompok'
-          },
-          {
-            id: 'sched_3',
-            course: 'Basis Data Lanjut',
-            lecturer: 'Prof. Hendra Kusuma',
-            day: 'Senin',
-            start: '10:00',
-            end: '11:40',
-            room: 'Gedung A Lt. 3',
-            method: 'Offline',
-            meetLink: '',
-            notes: 'Kuis singkat normalisasi database'
           }
         ],
         tasks: [
@@ -1233,18 +1063,6 @@
             status: 'Belum Dikerjakan',
             link: '',
             notes: 'Gunakan palet warna pastel yang ramah pengguna'
-          },
-          {
-            id: 'task_3',
-            name: 'Latihan Query Join & Indexing',
-            course: 'Basis Data Lanjut',
-            type: 'Individu',
-            assignedDate: toLocalDateString(now),
-            deadline: inDays(3, 21, 0),
-            priority: 'Sedang',
-            status: 'Belum Dikerjakan',
-            link: '',
-            notes: 'Kerjakan soal nomor 1 sampai 10'
           }
         ],
         attendances: [
@@ -1257,16 +1075,6 @@
             link: 'https://siakad.kampus.ac.id',
             status: 'Belum Absen',
             notes: 'Absen mandiri di portal SIAKAD'
-          },
-          {
-            id: 'att_2',
-            course: 'Interaksi Manusia & Komputer',
-            day: todayName,
-            start: '13:00',
-            deadline: inHours(5),
-            link: 'https://forms.google.com',
-            status: 'Belum Absen',
-            notes: 'Isi form presensi di kolom chat Meet'
           }
         ]
       };
@@ -1278,7 +1086,9 @@
           tasks: state.tasks,
           schedules: state.schedules,
           attendances: state.attendances,
-          notifiedKeys: state.notifiedKeys
+          notifiedKeys: state.notifiedKeys,
+          inAppReminderEnabled: state.inAppReminderEnabled,
+          soundChimeEnabled: state.soundChimeEnabled
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
@@ -1295,6 +1105,8 @@
           state.schedules = Array.isArray(parsed.schedules) ? parsed.schedules : [];
           state.attendances = Array.isArray(parsed.attendances) ? parsed.attendances : [];
           state.notifiedKeys = parsed.notifiedKeys || {};
+          state.inAppReminderEnabled = parsed.inAppReminderEnabled !== undefined ? parsed.inAppReminderEnabled : true;
+          state.soundChimeEnabled = parsed.soundChimeEnabled !== undefined ? parsed.soundChimeEnabled : true;
         } else {
           const seed = getSeedData();
           state.tasks = seed.tasks;
@@ -1303,57 +1115,52 @@
           saveState();
         }
       } catch (err) {
-        console.error('Gagal memuat data:', err);
         const seed = getSeedData();
         state.tasks = seed.tasks;
         state.schedules = seed.schedules;
         state.attendances = seed.attendances;
       }
+      const soundCheckbox = document.getElementById('toggle-sound-chime');
+      if (soundCheckbox) soundCheckbox.checked = Boolean(state.soundChimeEnabled);
+    }
+
+    function toggleSoundSetting(checked) {
+      state.soundChimeEnabled = Boolean(checked);
+      saveState();
+      showToast(state.soundChimeEnabled ? 'Nada pengingat lembut diaktifkan 🔊' : 'Nada pengingat dimatikan 🔇', 'info');
     }
 
     function resetSampleData() {
-      openConfirmModal(
-        'Isi Data Contoh',
-        'Data saat ini akan diganti dengan contoh jadwal, tugas, dan absensi. Lanjutkan?',
-        () => {
-          const seed = getSeedData();
-          state.tasks = seed.tasks;
-          state.schedules = seed.schedules;
-          state.attendances = seed.attendances;
-          state.notifiedKeys = {};
-          saveState();
-          renderAll();
-          showToast('Data contoh berhasil dimuat! 🌸', 'success');
-        }
-      );
+      openConfirmModal('Isi Data Contoh', 'Data saat ini akan diganti dengan contoh jadwal, tugas, dan absensi. Lanjutkan?', () => {
+        const seed = getSeedData();
+        state.tasks = seed.tasks;
+        state.schedules = seed.schedules;
+        state.attendances = seed.attendances;
+        state.notifiedKeys = {};
+        saveState();
+        renderAll();
+        showToast('Data contoh berhasil dimuat! 🌸', 'success');
+      });
     }
 
     function clearAllDataConfirm() {
-      openConfirmModal(
-        'Kosongkan Semua Data',
-        'Semua tugas, jadwal kuliah, dan pengingat absen akan dihapus permanen. Lanjutkan?',
-        () => {
-          state.tasks = [];
-          state.schedules = [];
-          state.attendances = [];
-          state.notifiedKeys = {};
-          saveState();
-          renderAll();
-          showToast('Semua data berhasil dikosongkan.', 'warning');
-        }
-      );
+      openConfirmModal('Kosongkan Semua Data', 'Semua tugas, jadwal kuliah, dan pengingat absen akan dihapus permanen. Lanjutkan?', () => {
+        state.tasks = [];
+        state.schedules = [];
+        state.attendances = [];
+        state.notifiedKeys = {};
+        saveState();
+        renderAll();
+        showToast('Semua data berhasil dikosongkan.', 'warning');
+      });
     }
 
-    // =========================================================================
-    // NAVIGATION & VIEW SWITCHING
-    // =========================================================================
     function switchTab(tabName) {
       state.currentTab = tabName;
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabName}`);
       if (target) target.classList.remove('hidden');
 
-      // Desktop nav styling
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.classList.toggle('bg-pink-100/90', active);
@@ -1361,7 +1168,6 @@
         btn.classList.toggle('text-stone-600', !active);
       });
 
-      // Mobile nav styling
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.classList.toggle('text-pink-700', active);
@@ -1427,9 +1233,6 @@
       }
     }
 
-    // =========================================================================
-    // CRUD: TASKS
-    // =========================================================================
     function openTaskModal(id = null) {
       const form = document.getElementById('form-task');
       form.reset();
@@ -1500,8 +1303,7 @@
       const task = state.tasks.find(t => t.id === id);
       if (!task) return;
       const order = ['Belum Dikerjakan', 'Sedang Dikerjakan', 'Selesai'];
-      const nextIdx = (order.indexOf(task.status) + 1) % order.length;
-      task.status = order[nextIdx];
+      task.status = order[(order.indexOf(task.status) + 1) % order.length];
       saveState();
       renderAll();
       showToast(`Status tugas: ${task.status}`, 'info');
@@ -1516,15 +1318,10 @@
       });
     }
 
-    // =========================================================================
-    // CRUD: SCHEDULE
-    // =========================================================================
     function toggleMeetField() {
       const method = document.getElementById('sched-method').value;
       const wrapper = document.getElementById('sched-meet-wrapper');
-      if (wrapper) {
-        wrapper.classList.toggle('opacity-60', method !== 'Online');
-      }
+      if (wrapper) wrapper.classList.toggle('opacity-60', method !== 'Online');
     }
 
     function openScheduleModal(id = null) {
@@ -1593,9 +1390,6 @@
       });
     }
 
-    // =========================================================================
-    // CRUD: ATTENDANCE
-    // =========================================================================
     function openAttendanceModal(id = null) {
       const form = document.getElementById('form-attendance');
       form.reset();
@@ -1617,8 +1411,7 @@
       } else {
         const now = new Date();
         document.getElementById('att-day').value = DAYS_ID[now.getDay()];
-        const inOneHour = new Date(now.getTime() + 3600000);
-        document.getElementById('att-deadline').value = toLocalDateTimeInput(inOneHour);
+        document.getElementById('att-deadline').value = toLocalDateTimeInput(new Date(now.getTime() + 3600000));
       }
       openModal('modal-attendance');
     }
@@ -1670,14 +1463,20 @@
     }
 
     // =========================================================================
-    // SMART ALERTS, BROWSER NOTIFICATIONS & GOOGLE CALENDAR SYNC
+    // SMART ALERTS, SAFE WEB NOTIFICATION + IN-APP FALLBACK
     // =========================================================================
+    function supportsWebNotificationApi() {
+      const hasApi = typeof window !== 'undefined' && 'Notification' in window && typeof Notification !== 'undefined';
+      const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      const isSecure = Boolean(window.isSecureContext) || isLocalhost || window.location.protocol === 'https:';
+      return hasApi && isSecure;
+    }
+
     function computeSmartAlerts() {
       const now = new Date();
       const todayStr = toLocalDateString(now);
       const alerts = [];
 
-      // Check Attendances
       state.attendances.forEach(a => {
         if (a.status === 'Belum Absen' && a.deadline) {
           const dl = new Date(a.deadline);
@@ -1696,14 +1495,13 @@
         }
       });
 
-      // Check Tasks (Overdue, Today / Hari H, H-1, H-3)
       state.tasks.forEach(t => {
         if (t.status === 'Selesai' || !t.deadline) return;
         const dl = new Date(t.deadline);
         const dlDateStr = toLocalDateString(dl);
-        const diffDays = Math.ceil((dl.setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000);
+        const diffDays = Math.ceil((new Date(dl).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000);
 
-        if (new Date(t.deadline) < now) {
+        if (dl < now) {
           alerts.push({
             key: `task_overdue_${t.id}`,
             level: 'urgent',
@@ -1752,59 +1550,91 @@
     function updateNotificationPermissionUI() {
       const badge = document.getElementById('notif-permission-badge');
       const heroLabel = document.getElementById('notif-status-label');
-      if (!('Notification' in window)) {
-        if (badge) badge.textContent = 'Tidak didukung browser';
+
+      if (!supportsWebNotificationApi()) {
+        if (badge) {
+          badge.textContent = state.inAppReminderEnabled
+            ? 'Mode In-App Aktif (Web Push tidak tersedia di lingkungan ini)'
+            : 'Mode In-App Nonaktif';
+        }
+        if (heroLabel) {
+          heroLabel.textContent = state.inAppReminderEnabled ? 'Pengingat In-App Aktif ✓' : 'Aktifkan Pengingat';
+        }
         return;
       }
+
       const perm = Notification.permission;
       if (badge) {
-        badge.textContent = perm === 'granted' ? 'Aktif (Diizinkan)' : perm === 'denied' ? 'Diblokir Browser' : 'Belum Diaktifkan';
+        badge.textContent = perm === 'granted'
+          ? 'Web Notification Aktif (Diizinkan)'
+          : perm === 'denied'
+            ? 'Diblokir Browser • Mode In-App Aktif'
+            : 'Belum Diaktifkan • Mode In-App Siap';
       }
-      if (heroLabel && perm === 'granted') {
-        heroLabel.textContent = 'Notifikasi Aktif ✓';
+      if (heroLabel) {
+        heroLabel.textContent = perm === 'granted' ? 'Notifikasi Aktif ✓' : 'Aktifkan Pengingat';
+      }
+    }
+
+    function pushSystemOrInAppNotification(title, body, type = 'info') {
+      playSoftChime();
+      if (supportsWebNotificationApi() && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+          return;
+        } catch (_) {}
+      }
+      if (state.inAppReminderEnabled) {
+        showToast(`🔔 ${title} — ${body}`, type);
       }
     }
 
     function enableBrowserNotifications() {
-      if (!('Notification' in window)) {
-        showToast('Browser ini belum mendukung notifikasi web.', 'warning');
+      state.inAppReminderEnabled = true;
+      saveState();
+
+      if (!supportsWebNotificationApi()) {
+        updateNotificationPermissionUI();
+        pushSystemOrInAppNotification(
+          'Mode Pengingat In-App Aktif',
+          'Browser/konteks ini tidak menyediakan Web Notification sistem, jadi pengingat layar & banner tetap aktif otomatis!',
+          'success'
+        );
         return;
       }
+
       Notification.requestPermission().then(permission => {
         updateNotificationPermissionUI();
         if (permission === 'granted') {
-          showToast('Notifikasi berhasil diaktifkan! 🔔', 'success');
-          new Notification('Alviana Sayang — My College Planner', {
-            body: 'Yeay! Nailong siap mengingatkan jadwal kuliah, tugas, dan absensi kamu! 💛'
-          });
+          pushSystemOrInAppNotification(
+            'Alviana Sayang — My College Planner',
+            'Yeay! Notifikasi sistem dan pengingat layar sudah aktif! 💛',
+            'success'
+          );
         } else {
-          showToast('Izin notifikasi ditolak. Aktifkan di pengaturan browser HP ya.', 'warning');
+          showToast('Izin notifikasi sistem belum aktif, tapi pengingat di dalam aplikasi tetap berjalan ya!', 'warning');
         }
+      }).catch(() => {
+        updateNotificationPermissionUI();
+        showToast('Pengingat di dalam aplikasi tetap aktif!', 'info');
       });
     }
 
     function sendTestNotification() {
-      if (!('Notification' in window)) {
-        showToast('Tes Pengingat: Jangan lupa cek tugas & absensi hari ini! 🦖💛', 'info');
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        new Notification('Pengingat Nailong 💛', {
-          body: 'Halo Alviana Sayang! Ini tes pengingat tugas & absen kuliahmu.'
-        });
-        showToast('Notifikasi tes terkirim!', 'success');
-      } else {
-        enableBrowserNotifications();
-      }
+      pushSystemOrInAppNotification(
+        'Tes Pengingat Nailong 💛',
+        'Halo Alviana Sayang! Jangan lupa cek tugas & absensi hari ini ya.',
+        'success'
+      );
     }
 
     function triggerAutomaticBrowserAlerts() {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (!state.inAppReminderEnabled) return;
       const alerts = computeSmartAlerts();
       let changed = false;
       alerts.forEach(al => {
         if (!state.notifiedKeys[al.key]) {
-          new Notification(al.title, { body: al.desc });
+          pushSystemOrInAppNotification(al.title, al.desc, al.level === 'urgent' ? 'warning' : 'info');
           state.notifiedKeys[al.key] = Date.now();
           changed = true;
         }
@@ -1827,12 +1657,7 @@
       if (!t || !t.deadline) return;
       const end = new Date(t.deadline);
       const start = new Date(end.getTime() - 3600000);
-      openGoogleCalendarUrl(
-        `[Deadline Tugas] ${t.name} (${t.course})`,
-        `Jenis: ${t.type}\nPrioritas: ${t.priority}\nCatatan: ${t.notes || '-'}`,
-        start,
-        end
-      );
+      openGoogleCalendarUrl(`[Deadline Tugas] ${t.name} (${t.course})`, `Jenis: ${t.type}\nPrioritas: ${t.priority}\nCatatan: ${t.notes || '-'}`, start, end);
     }
 
     function syncScheduleToGoogleCal(id) {
@@ -1848,13 +1673,7 @@
       start.setHours(sh, sm, 0, 0);
       const end = new Date(start);
       end.setHours(eh, em, 0, 0);
-
-      openGoogleCalendarUrl(
-        `[Kuliah] ${s.course}`,
-        `Dosen: ${s.lecturer || '-'}\nMetode: ${s.method}\nRuang/Link: ${s.meetLink || s.room || '-'}\nCatatan: ${s.notes || '-'}`,
-        start,
-        end
-      );
+      openGoogleCalendarUrl(`[Kuliah] ${s.course}`, `Dosen: ${s.lecturer || '-'}\nMetode: ${s.method}\nRuang/Link: ${s.meetLink || s.room || '-'}\nCatatan: ${s.notes || '-'}`, start, end);
     }
 
     function syncAttendanceToGoogleCal(id) {
@@ -1862,53 +1681,23 @@
       if (!a || !a.deadline) return;
       const end = new Date(a.deadline);
       const start = new Date(end.getTime() - 1800000);
-      openGoogleCalendarUrl(
-        `[Batas Absen] ${a.course}`,
-        `Link Absen: ${a.link || '-'}\nCatatan: ${a.notes || '-'}`,
-        start,
-        end
-      );
+      openGoogleCalendarUrl(`[Batas Absen] ${a.course}`, `Link Absen: ${a.link || '-'}\nCatatan: ${a.notes || '-'}`, start, end);
     }
 
     function exportAllToICS() {
-      let lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Alviana Sayang//My College Planner//ID'
-      ];
-
+      let lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Alviana Sayang//My College Planner//ID'];
       state.tasks.forEach(t => {
         if (!t.deadline) return;
         const end = new Date(t.deadline);
         const start = new Date(end.getTime() - 3600000);
-        lines.push(
-          'BEGIN:VEVENT',
-          `UID:${t.id}@alvianaplanner`,
-          `DTSTAMP:${formatGCalDate(new Date())}`,
-          `DTSTART:${formatGCalDate(start)}`,
-          `DTEND:${formatGCalDate(end)}`,
-          `SUMMARY:[Tugas] ${t.name} - ${t.course}`,
-          `DESCRIPTION:${(t.notes || '').replace(/\n/g, ' ')}`,
-          'END:VEVENT'
-        );
+        lines.push('BEGIN:VEVENT', `UID:${t.id}@alvianaplanner`, `DTSTAMP:${formatGCalDate(new Date())}`, `DTSTART:${formatGCalDate(start)}`, `DTEND:${formatGCalDate(end)}`, `SUMMARY:[Tugas] ${t.name} - ${t.course}`, `DESCRIPTION:${(t.notes || '').replace(/\n/g, ' ')}`, 'END:VEVENT');
       });
-
       state.attendances.forEach(a => {
         if (!a.deadline) return;
         const end = new Date(a.deadline);
         const start = new Date(end.getTime() - 1800000);
-        lines.push(
-          'BEGIN:VEVENT',
-          `UID:${a.id}@alvianaplanner`,
-          `DTSTAMP:${formatGCalDate(new Date())}`,
-          `DTSTART:${formatGCalDate(start)}`,
-          `DTEND:${formatGCalDate(end)}`,
-          `SUMMARY:[Batas Absen] ${a.course}`,
-          `DESCRIPTION:Link: ${a.link || '-'}`,
-          'END:VEVENT'
-        );
+        lines.push('BEGIN:VEVENT', `UID:${a.id}@alvianaplanner`, `DTSTAMP:${formatGCalDate(new Date())}`, `DTSTART:${formatGCalDate(start)}`, `DTEND:${formatGCalDate(end)}`, `SUMMARY:[Batas Absen] ${a.course}`, `DESCRIPTION:Link: ${a.link || '-'}`, 'END:VEVENT');
       });
-
       lines.push('END:VCALENDAR');
       const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1920,9 +1709,6 @@
       showToast('File kalender (.ics) berhasil diunduh! 📥', 'success');
     }
 
-    // =========================================================================
-    // RENDERING: DASHBOARD & ACADEMIC CALENDAR
-    // =========================================================================
     function renderDashboard() {
       const now = new Date();
       const dateFormatted = formatIndonesianDate(now);
@@ -1935,7 +1721,6 @@
       if (mobileDateEl) mobileDateEl.textContent = dateFormatted;
       if (todayDayLabel) todayDayLabel.textContent = `Hari ${todayName} • Otomatis menyesuaikan hari ini`;
 
-      // Smart Alerts on Dashboard
       const smartAlertsEl = document.getElementById('dashboard-smart-alerts');
       const alerts = computeSmartAlerts().slice(0, 3);
       if (smartAlertsEl) {
@@ -1952,7 +1737,6 @@
         `).join('');
       }
 
-      // Summary Metrics
       const unfinished = state.tasks.filter(t => t.status !== 'Selesai');
       const overdue = unfinished.filter(t => t.deadline && new Date(t.deadline) < now);
       const pendingAtt = state.attendances.filter(a => a.status === 'Belum Absen');
@@ -1961,11 +1745,7 @@
       document.getElementById('metric-overdue-sub').textContent = `${overdue.length} tugas terlambat`;
       document.getElementById('metric-attendance-pending').textContent = pendingAtt.length;
 
-      // Nearest Deadline
-      const upcomingTasks = [...unfinished]
-        .filter(t => t.deadline)
-        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-
+      const upcomingTasks = [...unfinished].filter(t => t.deadline).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
       const nearestTitle = document.getElementById('metric-nearest-title');
       const nearestMeta = document.getElementById('metric-nearest-meta');
       const nearestBadge = document.getElementById('metric-nearest-badge');
@@ -1980,12 +1760,8 @@
         nearestBadge.textContent = 'Aman';
       }
 
-      // Today's Schedule
       const todaySchedEl = document.getElementById('dashboard-today-schedule');
-      const todayClasses = state.schedules
-        .filter(s => s.day === todayName)
-        .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-
+      const todayClasses = state.schedules.filter(s => s.day === todayName).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
       if (todaySchedEl) {
         todaySchedEl.innerHTML = todayClasses.length > 0
           ? todayClasses.map(s => `
@@ -2004,7 +1780,6 @@
           : `<p class="text-xs text-stone-400 py-3 text-center">Tidak ada jadwal kuliah hari ini. Selamat istirahat! 🌸</p>`;
       }
 
-      // Today's Attendance
       const todayAttEl = document.getElementById('dashboard-today-attendance');
       const todayAtts = state.attendances.filter(a => a.day === todayName || a.status === 'Belum Absen');
       if (todayAttEl) {
@@ -2029,7 +1804,6 @@
           : `<p class="text-xs text-stone-400 py-3 text-center">Semua absensi hari ini beres! ✨</p>`;
       }
 
-      // Priority Activities
       const prioEl = document.getElementById('dashboard-priority-tasks');
       if (prioEl) {
         prioEl.innerHTML = upcomingTasks.slice(0, 4).length > 0
@@ -2052,13 +1826,8 @@
 
     function changeCalendarMonth(delta) {
       state.calendarMonth += delta;
-      if (state.calendarMonth < 0) {
-        state.calendarMonth = 11;
-        state.calendarYear -= 1;
-      } else if (state.calendarMonth > 11) {
-        state.calendarMonth = 0;
-        state.calendarYear += 1;
-      }
+      if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear -= 1; }
+      else if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear += 1; }
       renderAcademicCalendar();
     }
 
@@ -2086,9 +1855,7 @@
       const todayStr = toLocalDateString(new Date());
 
       let cells = '';
-      for (let i = 0; i < firstDay; i++) {
-        cells += `<div class="h-9"></div>`;
-      }
+      for (let i = 0; i < firstDay; i++) cells += `<div class="h-9"></div>`;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${state.calendarYear}-${String(state.calendarMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -2109,7 +1876,6 @@
       }
       gridEl.innerHTML = cells;
 
-      // Selected date details
       const selTitle = document.getElementById('calendar-selected-title');
       const selList = document.getElementById('calendar-selected-list');
       if (selTitle && selList) {
@@ -2117,7 +1883,6 @@
         selTitle.textContent = `Agenda ${Number(d)} ${MONTHS_ID[Number(m) - 1]} ${y}`;
         const dayTasks = state.tasks.filter(t => t.deadline && t.deadline.startsWith(state.selectedCalendarDate));
         const dayAtts = state.attendances.filter(a => a.deadline && a.deadline.startsWith(state.selectedCalendarDate));
-
         const items = [
           ...dayTasks.map(t => `<div class="p-2 rounded-lg bg-pink-50 text-pink-950">📝 <strong>${t.name}</strong> (${t.course})</div>`),
           ...dayAtts.map(a => `<div class="p-2 rounded-lg bg-yellow-50 text-yellow-950">📍 <strong>Absen: ${a.course}</strong></div>`)
@@ -2126,9 +1891,6 @@
       }
     }
 
-    // =========================================================================
-    // RENDERING: TASKS DATABASE
-    // =========================================================================
     function renderTasks() {
       const container = document.getElementById('tasks-list-container');
       if (!container) return;
@@ -2148,7 +1910,6 @@
         if (state.taskView === 'week' && !(diffDays >= 0 && diffDays <= 7)) return false;
         if (state.taskView === 'overdue' && !(dl && dl < now && t.status !== 'Selesai')) return false;
         if (state.taskView === 'completed' && t.status !== 'Selesai') return false;
-
         if (courseFilter !== 'ALL' && t.course !== courseFilter) return false;
         if (search && !`${t.name} ${t.course} ${t.type}`.toLowerCase().includes(search)) return false;
         return true;
@@ -2169,16 +1930,8 @@
 
       const renderCard = (t) => {
         const isOverdue = t.deadline && new Date(t.deadline) < now && t.status !== 'Selesai';
-        const prioBadge = t.priority === 'Tinggi'
-          ? 'bg-rose-100 text-rose-800'
-          : t.priority === 'Sedang'
-            ? 'bg-yellow-100 text-yellow-900'
-            : 'bg-pink-100 text-pink-800';
-        const statusBadge = t.status === 'Selesai'
-          ? 'bg-emerald-100 text-emerald-800'
-          : t.status === 'Sedang Dikerjakan'
-            ? 'bg-yellow-200 text-yellow-950'
-            : 'bg-pink-100 text-pink-900';
+        const prioBadge = t.priority === 'Tinggi' ? 'bg-rose-100 text-rose-800' : t.priority === 'Sedang' ? 'bg-yellow-100 text-yellow-900' : 'bg-pink-100 text-pink-800';
+        const statusBadge = t.status === 'Selesai' ? 'bg-emerald-100 text-emerald-800' : t.status === 'Sedang Dikerjakan' ? 'bg-yellow-200 text-yellow-950' : 'bg-pink-100 text-pink-900';
 
         return `
           <div class="bg-white rounded-2xl border ${isOverdue ? 'border-rose-300 bg-rose-50/20' : 'border-pink-100'} p-4 sm:p-5 shadow-xs hover:border-pink-300 transition space-y-3">
@@ -2192,26 +1945,21 @@
                 </div>
                 <h4 class="text-base font-bold text-pink-950 ${t.status === 'Selesai' ? 'line-through opacity-60' : ''}">${t.name}</h4>
               </div>
-              <button onclick="cycleTaskStatus('${t.id}')" class="self-start px-3 py-1.5 rounded-xl text-xs font-semibold ${statusBadge} transition" title="Klik untuk ubah status">
+              <button onclick="cycleTaskStatus('${t.id}')" class="self-start px-3 py-1.5 rounded-xl text-xs font-semibold ${statusBadge} transition">
                 ${t.status} ↻
               </button>
             </div>
-
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
               <span>⏰ Deadline: <strong class="text-pink-950">${formatShortDateTime(t.deadline)}</strong></span>
               ${t.assignedDate ? `<span>📅 Diberikan: ${t.assignedDate}</span>` : ''}
             </div>
-
             ${t.notes ? `<p class="text-xs text-stone-600 bg-pink-50/50 p-2.5 rounded-xl border border-pink-100">📝 ${t.notes}</p>` : ''}
-
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-pink-100">
-              <div class="flex items-center gap-2">
-                ${t.link ? `<a href="${t.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-pink-700 hover:underline">🔗 Buka Link / File ↗</a>` : '<span class="text-xs text-stone-400">Tanpa lampiran link</span>'}
-              </div>
+              <div>${t.link ? `<a href="${t.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-pink-700 hover:underline">🔗 Buka Link / File ↗</a>` : '<span class="text-xs text-stone-400">Tanpa lampiran link</span>'}</div>
               <div class="flex items-center gap-1.5">
-                <button onclick="syncTaskToGoogleCal('${t.id}')" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium" title="Kirim ke Google Calendar">📅 Google Cal</button>
-                <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-xl hover:bg-pink-50 text-pink-700 text-xs" title="Edit">✏️</button>
-                <button onclick="deleteTask('${t.id}')" class="p-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs" title="Hapus">🗑️</button>
+                <button onclick="syncTaskToGoogleCal('${t.id}')" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium">📅 Google Cal</button>
+                <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-xl hover:bg-pink-50 text-pink-700 text-xs">✏️</button>
+                <button onclick="deleteTask('${t.id}')" class="p-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs">🗑️</button>
               </div>
             </div>
           </div>
@@ -2239,9 +1987,6 @@
       }
     }
 
-    // =========================================================================
-    // RENDERING: SCHEDULE DATABASE (DAILY & WEEKLY)
-    // =========================================================================
     function selectScheduleDay(dayName) {
       state.selectedScheduleDay = dayName;
       renderSchedule();
@@ -2253,8 +1998,6 @@
       if (!pillsEl || !container) return;
 
       const todayName = DAYS_ID[new Date().getDay()];
-
-      // Render Day Selector Pills for Daily View
       pillsEl.innerHTML = ORDERED_WEEK_DAYS.map(day => {
         const isSelected = state.selectedScheduleDay === day;
         const isToday = day === todayName;
@@ -2281,35 +2024,21 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             ${s.method === 'Online' && s.meetLink ? `<a href="${s.meetLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-yellow-950 text-xs font-semibold">Meet ↗</a>` : ''}
-            <button onclick="syncScheduleToGoogleCal('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium" title="Simpan ke Google Calendar">📅 Google Cal</button>
-            <button onclick="openScheduleModal('${s.id}')" class="p-1.5 rounded-xl hover:bg-pink-50 text-pink-700 text-xs" title="Edit">✏️</button>
-            <button onclick="deleteSchedule('${s.id}')" class="p-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs" title="Hapus">🗑️</button>
+            <button onclick="syncScheduleToGoogleCal('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium">📅 Google Cal</button>
+            <button onclick="openScheduleModal('${s.id}')" class="p-1.5 rounded-xl hover:bg-pink-50 text-pink-700 text-xs">✏️</button>
+            <button onclick="deleteSchedule('${s.id}')" class="p-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs">🗑️</button>
           </div>
         </div>
       `;
 
       if (state.scheduleView === 'daily') {
-        const dayScheds = state.schedules
-          .filter(s => s.day === state.selectedScheduleDay)
-          .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-
-        if (dayScheds.length === 0) {
-          container.innerHTML = `
-            <div class="bg-white rounded-2xl border border-dashed border-pink-300 p-8 text-center">
-              <div class="text-3xl mb-2">🌸</div>
-              <p class="text-sm font-semibold text-pink-950">Tidak ada jadwal kuliah pada hari ${state.selectedScheduleDay}</p>
-              <p class="text-xs text-stone-500 mt-1">Klik tombol <strong>+ Mata Kuliah</strong> di atas jika ingin menambahkan jadwal.</p>
-            </div>
-          `;
-        } else {
-          container.innerHTML = `<div class="space-y-3">${dayScheds.map(renderSchedCard).join('')}</div>`;
-        }
+        const dayScheds = state.schedules.filter(s => s.day === state.selectedScheduleDay).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+        container.innerHTML = dayScheds.length === 0
+          ? `<div class="bg-white rounded-2xl border border-dashed border-pink-300 p-8 text-center"><div class="text-3xl mb-2">🌸</div><p class="text-sm font-semibold text-pink-950">Tidak ada jadwal kuliah pada hari ${state.selectedScheduleDay}</p></div>`
+          : `<div class="space-y-3">${dayScheds.map(renderSchedCard).join('')}</div>`;
       } else {
-        // Weekly View grouped by day
         container.innerHTML = ORDERED_WEEK_DAYS.map(day => {
-          const items = state.schedules
-            .filter(s => s.day === day)
-            .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+          const items = state.schedules.filter(s => s.day === day).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
           const isToday = day === todayName;
           return `
             <div class="space-y-2.5">
@@ -2318,31 +2047,19 @@
                 ${isToday ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-yellow-300 text-yellow-950">Hari Ini</span>' : ''}
                 <span class="text-xs text-stone-400">(${items.length} kelas)</span>
               </div>
-              ${items.length > 0
-                ? `<div class="space-y-2.5">${items.map(renderSchedCard).join('')}</div>`
-                : `<div class="p-3 rounded-xl bg-white/70 border border-dashed border-pink-200 text-xs text-stone-400">Kosong</div>`
-              }
+              ${items.length > 0 ? `<div class="space-y-2.5">${items.map(renderSchedCard).join('')}</div>` : `<div class="p-3 rounded-xl bg-white/70 border border-dashed border-pink-200 text-xs text-stone-400">Kosong</div>`}
             </div>
           `;
         }).join('');
       }
     }
 
-    // =========================================================================
-    // RENDERING: ATTENDANCE DATABASE
-    // =========================================================================
     function renderAttendance() {
       const container = document.getElementById('attendance-list-container');
       if (!container) return;
 
       if (state.attendances.length === 0) {
-        container.innerHTML = `
-          <div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-pink-300 p-8 text-center">
-            <div class="text-3xl mb-2">📍</div>
-            <p class="text-sm font-semibold text-pink-950">Belum ada jadwal pengingat absen</p>
-            <p class="text-xs text-stone-500 mt-1">Tambahkan jadwal batas absen agar Nailong selalu mengingatkanmu.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-pink-300 p-8 text-center"><div class="text-3xl mb-2">📍</div><p class="text-sm font-semibold text-pink-950">Belum ada jadwal pengingat absen</p></div>`;
         return;
       }
 
@@ -2364,18 +2081,17 @@
               <p class="text-xs text-stone-600">⏰ Batas Absen: <strong>${formatShortDateTime(a.deadline)}</strong></p>
               ${a.notes ? `<p class="text-xs text-stone-500 bg-pink-50/50 px-3 py-2 rounded-xl border border-pink-100">📝 ${a.notes}</p>` : ''}
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-pink-100">
               <div class="flex items-center gap-1.5">
                 ${a.link ? `<a href="${a.link}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 text-xs font-medium">Buka Link Absen ↗</a>` : ''}
-                <button onclick="syncAttendanceToGoogleCal('${a.id}')" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium" title="Simpan ke Google Calendar">📅 Cal</button>
+                <button onclick="syncAttendanceToGoogleCal('${a.id}')" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-yellow-900 text-xs font-medium">📅 Cal</button>
               </div>
               <div class="flex items-center gap-1.5">
                 <button onclick="toggleAttendanceStatus('${a.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isDone ? 'bg-stone-200 text-stone-700 hover:bg-stone-300' : 'bg-pink-600 hover:bg-pink-700 text-white'}">
                   ${isDone ? 'Batalkan' : '✓ Tandai Absen'}
                 </button>
-                <button onclick="openAttendanceModal('${a.id}')" class="p-1.5 rounded-xl hover:bg-pink-50 text-pink-700 text-xs" title="Edit">✏️</button>
-                <button onclick="deleteAttendance('${a.id}')" class="p-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs" title="Hapus">🗑️</button>
+                <button onclick="openAttendanceModal('${a.id}')" class="p-1.5 rounded-xl hover:bg-pink-50 text-pink-700 text-xs">✏️</button>
+                <button onclick="deleteAttendance('${a.id}')" class="p-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs">🗑️</button>
               </div>
             </div>
           </div>
@@ -2383,14 +2099,10 @@
       }).join('');
     }
 
-    // =========================================================================
-    // RENDERING: NOTIFICATIONS CENTER & SIDEBAR BADGES
-    // =========================================================================
     function renderNotificationsCenter() {
       updateNotificationPermissionUI();
       const alerts = computeSmartAlerts();
 
-      // Update Sidebar & Mobile Badges
       const unfinishedCount = state.tasks.filter(t => t.status !== 'Selesai').length;
       const pendingAttCount = state.attendances.filter(a => a.status === 'Belum Absen').length;
 
@@ -2414,20 +2126,12 @@
       if (!listEl) return;
 
       if (alerts.length === 0) {
-        listEl.innerHTML = `
-          <div class="p-6 rounded-xl bg-pink-50/40 border border-dashed border-pink-200 text-center text-xs sm:text-sm text-stone-500">
-            Tidak ada pengingat mendesak dalam 3 hari ke depan. Semua jadwal & tugas Alviana aman! 🌸
-          </div>
-        `;
+        listEl.innerHTML = `<div class="p-6 rounded-xl bg-pink-50/40 border border-dashed border-pink-200 text-center text-xs sm:text-sm text-stone-500">Tidak ada pengingat mendesak dalam 3 hari ke depan. Semua jadwal & tugas Alviana aman! 🌸</div>`;
         return;
       }
 
       listEl.innerHTML = alerts.map(al => {
-        const badgeStyle = al.level === 'urgent'
-          ? 'bg-pink-100 border-pink-300 text-pink-950'
-          : al.level === 'warning'
-            ? 'bg-yellow-100 border-yellow-300 text-yellow-950'
-            : 'bg-pink-50 border-pink-200 text-pink-900';
+        const badgeStyle = al.level === 'urgent' ? 'bg-pink-100 border-pink-300 text-pink-950' : al.level === 'warning' ? 'bg-yellow-100 border-yellow-300 text-yellow-950' : 'bg-pink-50 border-pink-200 text-pink-900';
         return `
           <div class="p-4 rounded-2xl border ${badgeStyle} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3">
@@ -2445,9 +2149,6 @@
       }).join('');
     }
 
-    // =========================================================================
-    // NAILONG INTERACTIVE CHEER MESSAGES
-    // =========================================================================
     const NAILONG_QUOTES = [
       '"Halo Alviana Sayang! Jangan lupa absen & semangat nugas hari ini ya! 💛🌸"',
       '"Pelan-pelan aja ngerjain tugasnya, Nailong selalu nemenin Alviana! 🦖✨"',
@@ -2460,15 +2161,10 @@
     function triggerNailongCheer() {
       nailongQuoteIdx = (nailongQuoteIdx + 1) % NAILONG_QUOTES.length;
       const speechEl = document.getElementById('nailong-speech-text');
-      if (speechEl) {
-        speechEl.textContent = NAILONG_QUOTES[nailongQuoteIdx];
-      }
+      if (speechEl) speechEl.textContent = NAILONG_QUOTES[nailongQuoteIdx];
       showToast('Nailong menyemangati Alviana Sayang! 🦖💛', 'success');
     }
 
-    // =========================================================================
-    // MASTER RENDER & WINDOW LOAD
-    // =========================================================================
     function renderAll() {
       populateCourseDropdowns();
       renderDashboard();
@@ -2482,8 +2178,6 @@
       loadState();
       renderAll();
       triggerAutomaticBrowserAlerts();
-
-      // Periodic check every 60 seconds for live clock & upcoming alerts
       setInterval(() => {
         renderDashboard();
         renderNotificationsCenter();
