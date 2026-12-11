@@ -236,7 +236,10 @@
 
   <!-- Main Content Area -->
   <main class="flex-1 w-full min-w-0 md:pl-64 pb-28 md:pb-12">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 md:py-8 space-y-4">
+
+      <!-- Banner Pengingat Mendesak Global -->
+      <div id="global-urgent-banner" class="hidden"></div>
 
       <!-- SECTION 1: DASHBOARD UTAMA -->
       <section id="tab-dashboard" class="tab-section space-y-4 sm:space-y-6">
@@ -253,9 +256,9 @@
                 <span>🔔</span>
                 <span id="notif-status-label">Aktifkan Pengingat</span>
               </button>
-              <button onclick="switchTab('guide')" class="w-full sm:w-auto justify-center px-3.5 py-2.5 rounded-xl bg-white border border-pink-200 hover:bg-pink-50 text-pink-800 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
-                <span>📖</span>
-                <span>Panduan</span>
+              <button onclick="switchTab('notifications')" class="w-full sm:w-auto justify-center px-3.5 py-2.5 rounded-xl bg-white border border-pink-200 hover:bg-pink-50 text-pink-800 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                <span>📅</span>
+                <span>Kalender & Alert</span>
               </button>
             </div>
           </div>
@@ -540,14 +543,14 @@
       <section id="tab-notifications" class="tab-section hidden space-y-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-pink-950">🔔 Sistem Notifikasi & Pengingat HP</h2>
-          <p class="text-xs sm:text-sm text-stone-500">100% gratis dengan dukungan Notifikasi Web + Pengingat In-App & Suara + Google Calendar.</p>
+          <p class="text-xs sm:text-sm text-stone-500">Gunakan pengingat layar saat aplikasi dibuka dan kirim jadwal ke Google Calendar untuk alarm di HP.</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 class="font-semibold text-pink-950 text-base">1. Notifikasi Web & Pengingat In-App</h3>
-              <p class="text-xs sm:text-sm text-stone-500 mt-1">Jika browser mendukung Web Notification, sistem akan meminta izin sistem. Jika tidak tersedia di browser/HP ini, mode pengingat layar & bunyi ringan tetap aktif otomatis.</p>
+              <h3 class="font-semibold text-pink-950 text-base">1. Pengingat Layar & Suara Ringan</h3>
+              <p class="text-xs sm:text-sm text-stone-500 mt-1">Menampilkan banner & pesan pengingat saat aplikasi dibuka. Untuk notifikasi berbunyi saat layar HP terkunci, gunakan tombol <strong>Google Cal</strong> pada daftar pengingat di bawah.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="enableBrowserNotifications()" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-medium transition">
@@ -559,29 +562,31 @@
             </div>
           </div>
           <div class="p-3.5 rounded-xl bg-pink-50/60 border border-pink-100 text-xs text-stone-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>Mode & Status Pengingat saat ini:</span>
-            <span id="notif-permission-badge" class="font-semibold px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-800 self-start sm:self-auto">Memeriksa...</span>
+            <span>Status Pengingat saat ini:</span>
+            <span id="notif-permission-badge" class="font-semibold px-2.5 py-1 rounded-full bg-yellow-100 text-yellow-800 self-start sm:self-auto">Mode In-App & Kalender Aktif</span>
           </div>
           <div class="flex items-center justify-between pt-1 text-xs text-stone-600">
             <label class="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" id="toggle-sound-chime" onchange="toggleSoundSetting(this.checked)" class="rounded border-pink-300 text-pink-600 focus:ring-pink-500" />
-              <span>Bunyikan nada pengingat lembut saat ada alert in-app</span>
+              <span>Bunyikan nada pengingat lembut saat ada alert</span>
             </label>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs space-y-4">
-          <div>
-            <h3 class="font-semibold text-pink-950 text-base">2. Radar Pengingat Otomatis (H-3, H-1, Hari H & Absen)</h3>
-            <p class="text-xs text-stone-500 mt-0.5">Daftar pengingat aktif berdasarkan jadwal dan deadline yang tersimpan.</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-semibold text-pink-950 text-base">2. Radar Pengingat Aktif (H-3, H-1, Hari H & Absen)</h3>
+              <p class="text-xs text-stone-500 mt-0.5">Klik <strong>📅 Google Cal</strong> untuk menjadwalkan alarm notifikasi langsung di kalender HP.</p>
+            </div>
           </div>
           <div id="notification-center-list" class="space-y-3"></div>
         </div>
 
         <div class="bg-white rounded-2xl border border-pink-100 p-5 sm:p-6 shadow-xs space-y-4">
           <div>
-            <h3 class="font-semibold text-pink-950 text-base">3. Sinkronisasi Gratis ke Google Calendar HP</h3>
-            <p class="text-xs sm:text-sm text-stone-500 mt-1">Untuk alarm bawaan HP saat aplikasi tidak terbuka, kirim jadwal/deadline ke Google Calendar atau unduh file kalender (.ics).</p>
+            <h3 class="font-semibold text-pink-950 text-base">3. Ekspor Kalender (.ics)</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Unduh seluruh tugas dan batas absen ke dalam satu file kalender untuk dimasukkan ke aplikasi kalender HP.</p>
           </div>
           <div class="flex flex-wrap gap-3">
             <button onclick="exportAllToICS()" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-yellow-950 text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-2xs">
@@ -618,9 +623,9 @@
 
           <div class="bg-white rounded-2xl border border-pink-100 p-5 space-y-2.5">
             <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center text-lg">3️⃣</div>
-            <h3 class="font-semibold text-pink-950 text-base">Pengingat Layar & Google Calendar</h3>
+            <h3 class="font-semibold text-pink-950 text-base">Notifikasi di HP Lewat Google Calendar</h3>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Jika browser HP tidak mendukung pop-up notifikasi sistem, pengingat in-app (banner & toast) tetap berjalan saat aplikasi dibuka. Untuk alarm saat HP terkunci, gunakan tombol <strong>📅 Google Cal</strong>.
+              Untuk notifikasi yang tetap muncul di layar HP meskipun aplikasi ditutup, tekan tombol <strong>📅 Google Cal</strong> pada tugas atau batas absen penting agar tersimpan ke kalender HP.
             </p>
           </div>
 
@@ -1462,9 +1467,6 @@
       });
     }
 
-    // =========================================================================
-    // SMART ALERTS, SAFE WEB NOTIFICATION + IN-APP FALLBACK
-    // =========================================================================
     function supportsWebNotificationApi() {
       const hasApi = typeof window !== 'undefined' && 'Notification' in window && typeof Notification !== 'undefined';
       const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -1489,7 +1491,8 @@
               title: `Absen ${a.course} (${diffHours < 0 ? 'Melewati batas!' : 'Segera batas absen'})`,
               desc: `Batas absen: ${formatShortDateTime(a.deadline)}`,
               actionLabel: 'Tandai Absen',
-              actionFn: `toggleAttendanceStatus('${a.id}')`
+              actionFn: `toggleAttendanceStatus('${a.id}')`,
+              calFn: `syncAttendanceToGoogleCal('${a.id}')`
             });
           }
         }
@@ -1509,7 +1512,8 @@
             title: `Terlambat: ${t.name} (${t.course})`,
             desc: `Deadline terlewat pada ${formatShortDateTime(t.deadline)}`,
             actionLabel: 'Buka Tugas',
-            actionFn: `switchTab('tasks')`
+            actionFn: `switchTab('tasks')`,
+            calFn: `syncTaskToGoogleCal('${t.id}')`
           });
         } else if (dlDateStr === todayStr) {
           alerts.push({
@@ -1519,7 +1523,8 @@
             title: `Hari H Deadline: ${t.name} (${t.course})`,
             desc: `Dikumpulkan hari ini pukul ${formatShortDateTime(t.deadline).split(', ')[1]}`,
             actionLabel: 'Cek Tugas',
-            actionFn: `switchTab('tasks')`
+            actionFn: `switchTab('tasks')`,
+            calFn: `syncTaskToGoogleCal('${t.id}')`
           });
         } else if (diffDays === 1) {
           alerts.push({
@@ -1529,7 +1534,8 @@
             title: `Pengingat H-1: ${t.name} (${t.course})`,
             desc: `Deadline besok: ${formatShortDateTime(t.deadline)}`,
             actionLabel: 'Cek Tugas',
-            actionFn: `switchTab('tasks')`
+            actionFn: `switchTab('tasks')`,
+            calFn: `syncTaskToGoogleCal('${t.id}')`
           });
         } else if (diffDays === 3) {
           alerts.push({
@@ -1539,12 +1545,37 @@
             title: `Pengingat H-3: ${t.name} (${t.course})`,
             desc: `3 hari lagi menuju deadline (${formatShortDateTime(t.deadline)})`,
             actionLabel: 'Cek Tugas',
-            actionFn: `switchTab('tasks')`
+            actionFn: `switchTab('tasks')`,
+            calFn: `syncTaskToGoogleCal('${t.id}')`
           });
         }
       });
 
       return alerts;
+    }
+
+    function renderGlobalUrgentBanner() {
+      const bannerEl = document.getElementById('global-urgent-banner');
+      if (!bannerEl) return;
+      const urgentAlerts = computeSmartAlerts().filter(al => al.level === 'urgent');
+      if (!state.inAppReminderEnabled || urgentAlerts.length === 0) {
+        bannerEl.className = 'hidden';
+        bannerEl.innerHTML = '';
+        return;
+      }
+
+      const top = urgentAlerts[0];
+      bannerEl.className = 'bg-pink-600 text-white rounded-2xl px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm';
+      bannerEl.innerHTML = `
+        <div class="flex items-start sm:items-center gap-2 min-w-0">
+          <span class="shrink-0 text-base">${top.icon}</span>
+          <span class="font-semibold leading-snug">${top.title} <span class="font-normal opacity-90">• ${top.desc}</span></span>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+          ${top.calFn ? `<button onclick="${top.calFn}" class="px-3 py-1.5 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-yellow-950 font-semibold text-xs transition">📅 Google Cal</button>` : ''}
+          <button onclick="${top.actionFn}" class="px-3 py-1.5 rounded-xl bg-white text-pink-900 font-semibold text-xs hover:bg-pink-50 transition">${top.actionLabel}</button>
+        </div>
+      `;
     }
 
     function updateNotificationPermissionUI() {
@@ -1553,12 +1584,10 @@
 
       if (!supportsWebNotificationApi()) {
         if (badge) {
-          badge.textContent = state.inAppReminderEnabled
-            ? 'Mode In-App Aktif (Web Push tidak tersedia di lingkungan ini)'
-            : 'Mode In-App Nonaktif';
+          badge.textContent = state.inAppReminderEnabled ? 'Mode In-App & Kalender Aktif' : 'Mode In-App Nonaktif';
         }
         if (heroLabel) {
-          heroLabel.textContent = state.inAppReminderEnabled ? 'Pengingat In-App Aktif ✓' : 'Aktifkan Pengingat';
+          heroLabel.textContent = state.inAppReminderEnabled ? 'Pengingat Aktif ✓' : 'Aktifkan Pengingat';
         }
         return;
       }
@@ -1566,13 +1595,11 @@
       const perm = Notification.permission;
       if (badge) {
         badge.textContent = perm === 'granted'
-          ? 'Web Notification Aktif (Diizinkan)'
-          : perm === 'denied'
-            ? 'Diblokir Browser • Mode In-App Aktif'
-            : 'Belum Diaktifkan • Mode In-App Siap';
+          ? 'Notifikasi Browser & In-App Aktif'
+          : 'Mode In-App & Kalender Aktif';
       }
       if (heroLabel) {
-        heroLabel.textContent = perm === 'granted' ? 'Notifikasi Aktif ✓' : 'Aktifkan Pengingat';
+        heroLabel.textContent = perm === 'granted' || state.inAppReminderEnabled ? 'Pengingat Aktif ✓' : 'Aktifkan Pengingat';
       }
     }
 
@@ -1592,14 +1619,12 @@
     function enableBrowserNotifications() {
       state.inAppReminderEnabled = true;
       saveState();
+      updateNotificationPermissionUI();
+      renderGlobalUrgentBanner();
 
       if (!supportsWebNotificationApi()) {
-        updateNotificationPermissionUI();
-        pushSystemOrInAppNotification(
-          'Mode Pengingat In-App Aktif',
-          'Browser/konteks ini tidak menyediakan Web Notification sistem, jadi pengingat layar & banner tetap aktif otomatis!',
-          'success'
-        );
+        playSoftChime();
+        showToast('Pengingat layar & nada lembut aktif! Untuk bunyi saat HP terkunci, pakai tombol 📅 Google Cal.', 'success');
         return;
       }
 
@@ -1608,24 +1633,30 @@
         if (permission === 'granted') {
           pushSystemOrInAppNotification(
             'Alviana Sayang — My College Planner',
-            'Yeay! Notifikasi sistem dan pengingat layar sudah aktif! 💛',
+            'Pengingat berhasil diaktifkan! 💛',
             'success'
           );
         } else {
-          showToast('Izin notifikasi sistem belum aktif, tapi pengingat di dalam aplikasi tetap berjalan ya!', 'warning');
+          playSoftChime();
+          showToast('Pengingat di dalam aplikasi aktif! Pakai tombol 📅 Google Cal untuk alarm HP.', 'success');
         }
       }).catch(() => {
-        updateNotificationPermissionUI();
-        showToast('Pengingat di dalam aplikasi tetap aktif!', 'info');
+        playSoftChime();
+        showToast('Pengingat di dalam aplikasi aktif!', 'success');
       });
     }
 
     function sendTestNotification() {
-      pushSystemOrInAppNotification(
-        'Tes Pengingat Nailong 💛',
-        'Halo Alviana Sayang! Jangan lupa cek tugas & absensi hari ini ya.',
-        'success'
-      );
+      playSoftChime();
+      if (supportsWebNotificationApi() && Notification.permission === 'granted') {
+        try {
+          new Notification('Tes Pengingat Nailong 💛', {
+            body: 'Halo Alviana Sayang! Jangan lupa cek tugas & absensi hari ini ya.'
+          });
+          return;
+        } catch (_) {}
+      }
+      showToast('Tes Pengingat: Halo Alviana Sayang! Semangat kuliah & nugas hari ini ya 💛🌸', 'success');
     }
 
     function triggerAutomaticBrowserAlerts() {
@@ -1730,9 +1761,12 @@
               <span class="shrink-0">${al.icon}</span>
               <span class="font-medium leading-snug break-words">${al.title} — <span class="opacity-80">${al.desc}</span></span>
             </div>
-            <button onclick="${al.actionFn}" class="self-end sm:self-auto shrink-0 px-3 py-1.5 rounded-xl bg-white text-pink-900 font-semibold text-xs border border-yellow-300 hover:bg-pink-50">
-              ${al.actionLabel}
-            </button>
+            <div class="flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+              ${al.calFn ? `<button onclick="${al.calFn}" class="px-2.5 py-1.5 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-yellow-950 font-semibold text-xs">📅 Cal</button>` : ''}
+              <button onclick="${al.actionFn}" class="px-3 py-1.5 rounded-xl bg-white text-pink-900 font-semibold text-xs border border-yellow-300 hover:bg-pink-50">
+                ${al.actionLabel}
+              </button>
+            </div>
           </div>
         `).join('');
       }
@@ -2101,6 +2135,7 @@
 
     function renderNotificationsCenter() {
       updateNotificationPermissionUI();
+      renderGlobalUrgentBanner();
       const alerts = computeSmartAlerts();
 
       const unfinishedCount = state.tasks.filter(t => t.status !== 'Selesai').length;
@@ -2141,9 +2176,12 @@
                 <p class="text-xs opacity-85 mt-0.5">${al.desc}</p>
               </div>
             </div>
-            <button onclick="${al.actionFn}" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 text-xs font-semibold shadow-2xs transition">
-              ${al.actionLabel}
-            </button>
+            <div class="flex items-center gap-1.5 self-start sm:self-auto">
+              ${al.calFn ? `<button onclick="${al.calFn}" class="px-3 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-yellow-950 text-xs font-semibold transition">📅 Google Cal</button>` : ''}
+              <button onclick="${al.actionFn}" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 text-xs font-semibold shadow-2xs transition">
+                ${al.actionLabel}
+              </button>
+            </div>
           </div>
         `;
       }).join('');
